@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Приглашение в кино</title>
-<meta name="claude:search" content="Шуточное приглашение в кино на «Мстители: Доктор Дум» 9 января, оформленное как киноафиша. Кнопка «Нет» убегает от курсора и пальца, поэтому согласиться проще. После «Да» гость выбирает время сеанса и продолжение вечера: ужин, прогулка, караоке и другое, и получает билет с планом, а готовый ответ отправляется в Telegram. Тёмный зал с зелёным витражом, фигура в железной маске, металлический титр и обратный отсчёт.">
+<meta name="claude:search" content="Шуточное приглашение в кино на «Мстители: Доктор Дум» 10 января, оформленное как киноафиша. Кнопка «Нет» убегает от курсора и пальца, поэтому согласиться проще. После «Да» гость выбирает время сеанса и продолжение вечера: ужин, прогулка, караоке и другое, и получает билет с планом, а готовый ответ отправляется в Telegram. Тёмный зал с зелёным витражом, фигура в железной маске, металлический титр и обратный отсчёт.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Тебе приглашение в кино">
-<meta property="og:description" content="9 января. Открой и ответь.">
+<meta property="og:description" content="10 января. Открой и ответь.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shureek214-maker.github.io/kino/">
 <meta property="og:image" content="https://shureek214-maker.github.io/kino/img/preview-doom.jpg">
@@ -128,6 +128,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
 .plan small{display:block;font:500 15px/1.3 var(--f);color:#3b5a4b}
 .stub{border-left:2px dashed #6d8a7c;padding:26px 20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;font-weight:600}
 .stub b{display:block;font:900 112px/.82 var(--f);letter-spacing:-.05em;color:#0b5c36}
+#stub{white-space:pre-line}
 .stub strong{display:block;font:800 25px/1.1 var(--f);margin-top:12px}
 .bars{height:52px;background:repeating-linear-gradient(90deg,#07170f 0 3px,#0000 3px 5px,#07170f 5px 6px,#0000 6px 10px,#07170f 10px 14px,#0000 14px 17px)}
 #raw{width:min(100%,460px);margin-top:14px;font:500 16px/1.4 var(--f);padding:10px;border:1.5px solid #4e7562;border-radius:6px;color:var(--text);background:#0a1f15;resize:none}
@@ -172,15 +173,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
   <section id="s1">
     <div class="name"><img src="img/title-doom.webp" alt="Мстители: Доктор Дум"></div>
     <h1 tabindex="-1">Пойдёшь со мной в кино?</h1>
-    <p class="lead">9 января, суббота. Время и планы на вечер выбираешь ты.</p>
+    <p class="lead">10 января, воскресенье. Время и планы на вечер выбираешь ты.</p>
     <div class="row"><button class="go" id="yes">Да, иду</button><button class="no" id="no">Нет</button></div>
     <p class="say" id="say1" aria-live="polite"></p>
-    <div class="clock" id="clock" role="group" aria-label="Обратный отсчёт до 9 января"></div>
+    <div class="clock" id="clock" role="group" aria-label="Обратный отсчёт до 10 января"></div>
   </section>
 
   <section id="stime" hidden>
     <h2 tabindex="-1">Во сколько идём?</h2>
-    <p class="lead">Суббота, 9 января, кинотеатр «Навруз».</p>
+    <p class="lead">Воскресенье, 10 января, кинотеатр «Навруз».</p>
     <div class="opts times" id="times"></div>
     <div class="row"><button id="talk">Решим вместе</button></div>
   </section>
@@ -199,7 +200,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
     <div class="tilt"><div class="ticket" id="ticket">
       <div class="poster"><img class="g" src="img/glass.webp" alt=""><img class="m" src="img/figure.webp" alt=""><img class="t" src="img/title-doom.webp" alt="Мстители: Доктор Дум"></div>
       <div class="plan"><svg id="rose" viewBox="-100 -100 200 200" aria-hidden="true"></svg><h3>Билет на двоих</h3><ol id="plan"></ol></div>
-      <div class="stub"><div><b>9</b><span><strong>января</strong><span id="stub">суббота</span></span></div><div class="bars" aria-hidden="true"></div></div>
+      <div class="stub"><div><b>10</b><span><strong>января</strong><span id="stub">воскресенье</span></span></div><div class="bars" aria-hidden="true"></div></div>
     </div></div>
     <div class="row"><a class="go" id="send" target="_blank" rel="noopener">Ответить в Telegram</a><button id="edit">Изменить</button></div>
     <textarea id="raw" rows="3" readonly hidden aria-label="Текст ответа"></textarea>
@@ -212,15 +213,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
 {
 // ---- Что можно поменять под себя ----
 // Титр на афише — картинка img/title-doom.webp, остальное меняется здесь и в тексте выше.
-const FILM = '«Мстители: Доктор Дум»', DAY = new Date(2027, 0, 9), DAY_TEXT = '9 января', PLACE = 'кинотеатр «Навруз»';
+const FILM = '«Мстители: Доктор Дум»', DAY = new Date(2027, 0, 10), DAY_TEXT = '10 января', PLACE = 'кинотеатр «Навруз»';
 const LONG = 160; // фильм 150 минут и около 10 минут рекламы
-const TIMES = [ // начало, формат, подпись. С 21:00 сайт спрашивает о планах до фильма, а не после
+const TIMES = [ // начало, формат, подпись. С 19:00 сайт спрашивает о планах до фильма, а не после
   ['13:00', '3D', 'вечер ещё впереди'],
-  ['15:35', '2D', 'потом весь вечер наш'],
-  ['17:50', '3D', 'потом поздний ужин'],
-  ['21:05', '3D', 'сначала погуляем'],
-  ['23:25', '2D', 'ночной сеанс'],
-  ['23:55', '2D', 'самый поздний'],
+  ['15:00', '2D, субтитры', 'потом весь вечер наш'],
+  ['17:00', '3D', 'потом спокойный ужин'],
+  ['19:50', '3D', 'сначала погуляем'],
+  ['22:40', '2D', 'ночной сеанс'],
+  ['23:25', '2D', 'самый поздний'],
 ];
 const TG = 'The_nbhhhdddd'; // твой @username в Telegram без «@»: ответ откроется сразу в чате с тобой. Пусто — Telegram предложит выбрать чат.
 const OPTIONS = [ // картинка, название, подпись, как звучит в ответе
@@ -335,9 +336,9 @@ const daysLeft = () => {
 
 // ---- Шаги ----
 const by = id => OPTIONS.find(o => o[0] === id);
-const late = () => (S.time || '') >= '21', hint = id => late() && id === 'dinner' ? 'чтобы хватило сил' : by(id)[2];
+const late = () => (S.time || '') >= '19', hint = id => late() && id === 'dinner' ? 'чтобы хватило сил' : by(id)[2];
 const till = t => { const [h, m] = t.split(':').map(Number), x = (h * 60 + m + LONG) % 1440; return [x / 60 | 0, x % 60].map(v => String(v).padStart(2, '0')).join(':') };
-$('times').innerHTML = TIMES.map(([t, f, s]) => `<button data-t="${t}" aria-pressed="false"><b>${t}</b><span>${s}</span><small>${f}, конец ≈ ${till(t)}</small></button>`).join('');
+$('times').innerHTML = TIMES.map(([t, f, s]) => `<button data-t="${t}" aria-pressed="false"><b>${t}</b><span>${s}</span><small>${f}, конец ≈ ${till(t)}</small></button>`).join('');
 $('times').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.time = b.dataset.t; show(2) } });
 $('talk').onclick = () => { S.time = ''; show(2) };
 $('opts').innerHTML = OPTIONS.map(([id, t, s]) => `<button data-id="${id}" aria-pressed="false"><img src="img/${id}.webp" alt="" width="440" height="440"><span>${t}</span><small>${s}</small><em></em></button>`).join('');
@@ -364,7 +365,7 @@ const show = (n, quiet) => {
   if (n === 3) {
     $('left').textContent = daysLeft(); $('raw').hidden = true; $('say3').textContent = 'Telegram откроется с готовым ответом, останется нажать «Отправить».';
     const t = encodeURIComponent(answer()); $('send').href = TG ? `https://t.me/${TG}?text=${t}` : `https://t.me/share/url?url=${t}`;
-    $('stub').textContent = S.time ? `суббота, ${S.time}` : 'суббота';
+    $('stub').textContent = S.time ? `воскресенье\n${S.time}` : 'воскресенье';
     const film = `<li>${S.time ? `Кино в ${S.time}` : 'Кино'}<small>${FILM}, ${PLACE}</small></li>`, rest = S.picks.map(id => `<li>${by(id)[1]}<small>${hint(id)}</small></li>`).join('');
     $('plan').innerHTML = late() ? rest + film : film + rest;
   }
