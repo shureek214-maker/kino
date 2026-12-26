@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Приглашение в кино</title>
-<meta name="claude:search" content="Шуточное приглашение в кино на «Мстители: Судный день» 10 января, оформленное как киноафиша. Кнопка «Нет» убегает от курсора и пальца, поэтому согласиться проще. После «Да» гость выбирает продолжение вечера: ужин, прогулка, караоке и другое, и получает билет с планом, а готовый ответ отправляется в Telegram. Тёмный зал с зелёным витражом, фигура в железной маске, металлический титр и обратный отсчёт.">
+<meta name="claude:search" content="Шуточное приглашение в кино на «Мстители: Судный день» 9 января, оформленное как киноафиша. Кнопка «Нет» убегает от курсора и пальца, поэтому согласиться проще. После «Да» гость выбирает продолжение вечера: ужин, прогулка, караоке и другое, и получает билет с планом, а готовый ответ отправляется в Telegram. Тёмный зал с зелёным витражом, фигура в железной маске, металлический титр и обратный отсчёт.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Датноз, тебе приглашение в кино">
-<meta property="og:description" content="10 января. Открой и ответь.">
+<meta property="og:description" content="9 января. Открой и ответь.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shureek214-maker.github.io/kino/">
 <meta property="og:image" content="https://shureek214-maker.github.io/kino/img/preview.jpg">
@@ -165,10 +165,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
   <section id="s1">
     <div class="name"><img src="img/title.webp" alt="Мстители: Судный день"></div>
     <h1 tabindex="-1">Датноз, пойдёшь со мной в кино?</h1>
-    <p class="lead">10 января, воскресенье. Чем продолжится вечер, решаешь ты.</p>
+    <p class="lead">9 января, суббота. Чем продолжится вечер, решаешь ты.</p>
     <div class="row"><button class="go" id="yes">Да, иду</button><button class="no" id="no">Нет</button></div>
     <p class="say" id="say1" aria-live="polite"></p>
-    <div class="clock" id="clock" role="group" aria-label="Обратный отсчёт до 10 января"></div>
+    <div class="clock" id="clock" role="group" aria-label="Обратный отсчёт до 9 января"></div>
   </section>
 
   <section id="s2" hidden>
@@ -185,7 +185,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
     <div class="tilt"><div class="ticket" id="ticket">
       <div class="poster"><img class="g" src="img/glass.webp" alt=""><img class="m" src="img/figure.webp" alt=""><img class="t" src="img/title.webp" alt="Мстители: Судный день"></div>
       <div class="plan"><svg id="rose" viewBox="-100 -100 200 200" aria-hidden="true"></svg><h3>Билет для Датноз</h3><ol id="plan"></ol></div>
-      <div class="stub"><div><b>10</b><span><strong>января</strong>воскресенье</span></div><div class="bars" aria-hidden="true"></div></div>
+      <div class="stub"><div><b>9</b><span><strong>января</strong>суббота</span></div><div class="bars" aria-hidden="true"></div></div>
     </div></div>
     <div class="row"><a class="go" id="send" target="_blank" rel="noopener">Ответить в Telegram</a><button id="edit">Изменить</button></div>
     <textarea id="raw" rows="3" readonly hidden aria-label="Текст ответа"></textarea>
@@ -198,7 +198,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offse
 {
 // ---- Что можно поменять под себя ----
 // Титр на афише — картинка img/title.webp, остальное меняется здесь и в тексте выше.
-const FILM = '«Мстители: Судный день»', DAY = new Date(2027, 0, 10), DAY_TEXT = '10 января';
+const FILM = '«Мстители: Судный день»', DAY = new Date(2027, 0, 9), DAY_TEXT = '9 января';
 const TG = 'The_nbhhhdddd'; // твой @username в Telegram без «@»: ответ откроется сразу в чате с тобой. Пусто — Telegram предложит выбрать чат.
 const OPTIONS = [ // картинка, название, подпись, как звучит в ответе
   ['dinner', 'Ужин', 'обсудим концовку', 'ужин'],
